@@ -1,0 +1,113 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #eef2f7;
+    color: #1d2b3a;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+h1 {
+    font-size: 42px;
+    margin: 0 0 10px;
+    color: #1d4e89;
+}
+
+body>p {
+    font-size: 18px;
+    color: #5a6b7d;
+    margin: 0 0 30px;
+}
+
+/* Boutons */
+.bouton {
+    display: inline-block;
+    background: #1d4e89;
+    color: #ffffff;
+    padding: 14px 28px;
+    margin: 8px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.bouton:hover {
+    background: #163b68;
+    transform: translateY(-2px);
+}
+
+/* Cartes des questions et résultats */
+section {
+    display: none;
+    background: #ffffff;
+    max-width: 560px;
+    margin: 40px auto 0;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(29, 78, 137, 0.12);
+    animation: apparition 0.4s ease;
+}
+
+section:target {
+    display: block;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    margin: 0 0 25px;
+    font-size: 22px;
+}
+
+/* Petite étiquette d'étape, ajoutée par le CSS */
+section::before {
+    display: inline-block;
+    background: #e3ecf7;
+    color: #1d4e89;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+#q1::before {
+    content: "Étape 1 sur 2";
+}
+
+section[id^="q2"]::before {
+    content: "Étape 2 sur 2";
+}
+
+section[id^="r-"]::before {
+    content: "✔ Ton résultat";
+    background: #e3f5ea;
+    color: #1f7a45;
+}
+
+/* Les résultats ressortent avec une bordure verte */
+section[id^="r-"] {
+    border-top: 6px solid #2e9e5b;
+}
+
+section[id^="r-"] p {
+    font-size: 17px;
+    color: #5a6b7d;
+    margin: 0 0 25px;
+}
